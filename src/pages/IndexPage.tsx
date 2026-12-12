@@ -10,8 +10,9 @@ export function IndexPage() {
           Research &amp; Explorations
         </h1>
         <p className="mt-3 text-slate-400 leading-relaxed">
-          Two things I have been working through on my own time — a specification for a
-          study about exposure bias, and a generative-music prototype. They sit at
+          Three things I have been working through on my own time — a specification for a
+          study about exposure bias, a specification for checking the factual claims a
+          script makes about its own world, and a generative-music prototype. They sit at
           different stages, and the status line on each says which.
         </p>
 
@@ -23,6 +24,10 @@ export function IndexPage() {
             <li>
               <span className="text-sky-300">Research</span> — a specified experiment.
               The method is fixed; the results do not exist yet.
+            </li>
+            <li>
+              <span className="text-amber-300">Exploration</span> — a direction and the
+              test that would falsify it. Nothing has been built.
             </li>
             <li>
               <span className="text-emerald-300">Prototype</span> — it runs. It is not

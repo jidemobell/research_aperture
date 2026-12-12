@@ -3,16 +3,20 @@ import type { ResearchItem } from '../types';
 import apertureContext from './aperture/00-context-and-motivation.md?raw';
 import apertureMechanism from './aperture/01-the-mechanism.md?raw';
 import apertureDgp from './aperture/02-data-generating-process.md?raw';
+import ledgerQuestion from './ledger/00-the-question.md?raw';
+import ledgerInvariants from './ledger/01-the-invariants.md?raw';
+import ledgerTest from './ledger/02-the-test-that-would-falsify-it.md?raw';
 import neural from './neural-rhythm-generation.md?raw';
 
-// Curation note: these are the only two items that publish. Nothing else from the
+// Curation note: these are the only three items that publish. Nothing else from the
 // ideabox corpus appears here, by design — the drafts, strategy and personal folders
 // are not public, and no material describing an application under IP review appears
 // anywhere in this repository.
 //
-// The aperture docs are a copy of ideabox/research-aperture/, minus the trailing
-// "## Next" block (which names local code paths and belongs to the working wiki, not
-// to a reader).
+// The aperture docs are a copy of the sibling wiki research-aperture/, minus the
+// trailing "## Next" block (which names local code paths and belongs to the working
+// wiki, not to a reader). The ledger docs are a copy of the sibling wiki
+// research-ledger/, minus its README (the wiki's index, not a reader's document).
 
 export const items: ResearchItem[] = [
   {
@@ -35,6 +39,28 @@ export const items: ResearchItem[] = [
       { title: 'Data-generating process', body: apertureDgp },
     ],
     unavailable: 'No code yet — the simulator is specified and not built.',
+  },
+  {
+    slug: 'the-script-has-invariants',
+    title: 'The Script Has Invariants',
+    tone: 'exploration',
+    status: 'Specification — invariant set frozen, falsification test not yet run',
+    problem:
+      'A script is a sequence of factual claims about a world that does not exist yet — who was where, when, holding what, knowing what. Almost none of those claims are checked by anything other than a person reading. Continuity errors reach the screen not because they are subtle, but because the only checker is a tired human with a photo log.',
+    shape:
+      'A small constraint model over people, places, time, objects and knowledge, with six invariants and a numbered diagnostic report that says both what was violated and what could not be checked at all.',
+    why:
+      'It separates checking from criticism. A violation does not depend on taste, so the tool can report one without holding an opinion about the work — and it is forced to treat “I do not know” as a reportable outcome rather than a pass.',
+    open:
+      'Normalisation cost. Turning prose into assertions may cost more human effort than reading for continuity in the first place, which would make the tool negative value. The test that decides it is one page and a stopwatch, with the pass mark fixed before it runs.',
+    tags: ['Constraint Modelling', 'Static Analysis', 'Narrative Systems'],
+    docs: [
+      { title: 'The question', body: ledgerQuestion },
+      { title: 'The invariants', body: ledgerInvariants },
+      { title: 'The falsification test', body: ledgerTest },
+    ],
+    unavailable:
+      'No code yet — the invariant set is specified and the falsification test has not been run.',
   },
   {
     slug: 'neural-rhythm-generation',
